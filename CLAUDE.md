@@ -10,12 +10,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 swift package update        # always run first to avoid stale checkouts (several deps track branches)
-swift build 2>&1 | xcsift
-swift test 2>&1 | xcsift
+swift build
+swift test
 
 # Single test target / single test
-swift test --filter GitHubServicesHelpersTests 2>&1 | xcsift
-swift test --filter GitHubServicesHelpersTests/<TestCaseName>/<testMethod> 2>&1 | xcsift
+swift test --filter GitHubServicesHelpersTests
+swift test --filter GitHubServicesHelpersTests/<TestCaseName>/<testMethod>
 ```
 
 Most `Tests/*` files are empty XCTest stubs; the real, runnable tests live in `GitHubServicesHelpersTests` (macro-expansion assertions via `SwiftSyntaxMacrosTestSupport`). Network code is exercised offline through Moya's stubbing provider + JSON fixtures (see "Stubbing & fixtures").

@@ -4,8 +4,10 @@ import MetaCodable
 /// Event Types
 ///
 /// - fork: Triggered when a user forks a repository.
+/// - gollum: Triggered when a wiki page is created or updated.
 /// - commitComment: Triggered when a commit comment is created.
 /// - create: Represents a created repository, branch, or tag.
+/// - discussion: Triggered when a discussion is created.
 /// - issueComment: Triggered when an issue comment is created, edited, or deleted.
 /// - issues: Triggered when an issue is assigned, unassigned, labeled, unlabeled, opened, edited, milestoned, demilestoned, closed, or reopened.
 /// - member: Triggered when a user accepts an invitation or is removed as a collaborator to a repository, or has their permissions changed.
@@ -13,11 +15,15 @@ import MetaCodable
 /// - `public`: Triggered when a private repository is open sourced. Without a doubt: the best GitHub event.
 /// - release: Triggered when a release is published.
 /// - star: The WatchEvent is related to starring a repository, not watching.
+/// - unknown: Any type this client does not know yet. GitHub keeps adding event types, and one
+///   unrecognized event must not fail a whole activity feed.
 public enum EventType: String, Codable, Hashable, Sendable {
     case fork = "ForkEvent"
     case commitComment = "CommitCommentEvent"
     case create = "CreateEvent"
     case delete = "DeleteEvent"
+    case discussion = "DiscussionEvent"
+    case gollum = "GollumEvent"
     case issueComment = "IssueCommentEvent"
     case issues = "IssuesEvent"
     case member = "MemberEvent"
@@ -30,6 +36,11 @@ public enum EventType: String, Codable, Hashable, Sendable {
     case release = "ReleaseEvent"
     case star = "WatchEvent"
     case unknown = ""
+
+    public init(from decoder: any Decoder) throws {
+        let rawValue = try decoder.singleValueContainer().decode(String.self)
+        self = EventType(rawValue: rawValue) ?? .unknown
+    }
 }
 
 @Codable

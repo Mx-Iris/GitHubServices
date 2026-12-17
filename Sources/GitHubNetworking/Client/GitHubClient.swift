@@ -738,7 +738,7 @@ extension GitHubClient {
     }
 
     public func userLists(login: String, first: Int?, after: String?, skipSuggestions: Bool?, completion: @escaping (Result<[GitHubModels.UserList]?, Error>) -> Void) {
-        privateClient.fetch(query: UserListsQuery(login: login, first: (first ?? 100).graphQLNullable, after: after.graphQLNullable, skipSuggestions: skipSuggestions ?? true)) { result in
+        privateClient.fetch(query: UserListsQuery(login: login, first: .some(first ?? 100), after: after.graphQLNullable, skipSuggestions: skipSuggestions ?? true)) { result in
             switch result {
             case .success(let data):
                 guard let data = data.data else {
